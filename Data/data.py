@@ -3,23 +3,23 @@ import random
 from datetime import datetime, timedelta
 
 uk_locations = [
-    (51.5074, -0.1278),   # London
-    (53.4808, -2.2426),   # Manchester
-    (55.9533, -3.1883),   # Edinburgh
-    (52.4862, -1.8904),   # Birmingham
-    (51.4545, -2.5879),   # Bristol
-    (57.1497, -2.0943),   # Aberdeen
-    (50.8225, -0.1372),   # Brighton
-    (54.9783, -1.6178),   # Newcastle
-    (51.7520, -1.2577),   # Oxford
-    (53.4084, -2.9916)    # Liverpool
+    (51.5074, -0.1278, "London"),
+    (53.4808, -2.2426, "Manchester"),
+    (55.9533, -3.1883, "Edinburgh"),
+    (52.4862, -1.8904, "Birmingham"),
+    (51.4545, -2.5879, "Bristol"),
+    (57.1497, -2.0943, "Aberdeen"),
+    (50.8225, -0.1372, "Brighton"),
+    (54.9783, -1.6178, "Newcastle"),
+    (51.7520, -1.2577, "Oxford"),
+    (53.4084, -2.9916, "Liverpool")
 ]
 
 def generate_data(num_rows):
     data = []
     base_time = datetime(2025, 8, 22, 0, 0)
     for i in range(num_rows):
-        lat, lon = random.choice(uk_locations)
+        lat, lon, region = random.choice(uk_locations)
         bandwidth_value = round(random.uniform(5, 100), 2)
         bandwidth_unit = random.choice(["Mbps", "Gbps"])
         users_connected = random.randint(10, 500)
@@ -42,6 +42,7 @@ def generate_data(num_rows):
                 "latitude": round(lat + random.uniform(-0.01, 0.01), 6),
                 "longitude": round(lon + random.uniform(-0.01, 0.01), 6)
             },
+            "region": region,
             "latency_sec": round(random.uniform(0.100, 0.999), 3),
             "bandwidth": f"{bandwidth_value} {bandwidth_unit}",
             "dropped_calls": random.randint(0, 10),
